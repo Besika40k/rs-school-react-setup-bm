@@ -19,3 +19,11 @@
   - Chose **search params for list state (`page`, `search` in `useSearchParams`) + nested path param (`:id`) for the detail view** because it keeps links bookmarkable, preserves a clean browser history when opening/closing details, and provides a single source of truth when resetting page to 1 on search.
 - **Concepts explained:** None yet.
 - **TODO:** Sketch route tree and component plan, build the app in small steps (shell + routing, API + list/pagination/search, master-detail `Outlet`, About & 404), then decide unit & E2E testing strategy.
+
+## 2026-12-19 — Router setup & shared layout shell
+
+- **Did:** Wrapped `<App />` in `<BrowserRouter>` in `src/main.tsx`, wired the two-level nested `<Routes>` tree in `src/App.tsx`, created `RootLayout` (`<NavLink>`s + `<Outlet />`), `CharactersPage` (with nested `<Outlet />`), `CharacterDetail` (`useParams`), `AboutPage`, `NotFoundPage`, and updated the smoke test in `src/App.test.tsx` to use `<MemoryRouter>`.
+- **Options considered:** Implemented the previously logged declarative React Router mode and route/URL blueprint (`/` → `<Navigate replace to="/characters?page=1" />`, `/characters`, `/characters/:id`, `/about`, `*`).
+- **Decision & justification:** Kept `<BrowserRouter>` in `src/main.tsx` so `<App />` can be tested with `<MemoryRouter>` in isolation without mutating `window.location` or leaking URL state between tests.
+- **Concepts explained:** Why `<Routes>` requires a `<Router>` context above it and how `<MemoryRouter initialEntries={[...]}>` isolates route state in Vitest tests.
+- **TODO:** Build the Rick & Morty API layer (`src/api/rickAndMortyApi.ts`) and TypeScript types (Commit 2).
