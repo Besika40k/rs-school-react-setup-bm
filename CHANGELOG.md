@@ -1,1 +1,21 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-19 — Project setup, router library, and API choice
+
+- **Did:** Created working branch `routing_Besika40k` from `routing`, installed project dependencies, and added `react-router`.
+- **Options considered:** React Router vs TanStack Router (criteria: API for nested layouts/params/search params, data-loading & TypeScript ergonomics, learning curve/footprint, and long-term stack pairing; reading: `docs/router.md` → Getting Started / API Reference, TanStack Router docs). API: Rick & Morty API vs any key-free paginated API.
+- **Decision & justification:** Chose **React Router** because it has a lighter setup and gentler learning curve for a small SPA, handles nested layouts (`Outlet`), dynamic params, and URL search params cleanly without extra route-tree codegen, and stays widely familiar across React codebases while pairing smoothly with later state/fetching libraries. Chose **Rick & Morty API** because the student likes the series.
+- **Concepts explained:** None yet (initial tooling & library selection).
+- **TODO:** Decide React Router mode (data vs declarative), URL schema for pagination/search/details, component & route plan, and testing/E2E strategy.
+
+## 2026-12-19 — React Router mode & URL schema
+
+- **Did:** Decided on React Router's declarative mode and the URL schema for pagination, search, and master-detail routing (no feature code written yet).
+- **Options considered:**
+  - Router mode: Data mode (`createBrowserRouter` + `RouterProvider`) vs Declarative mode (`BrowserRouter` + `<Routes>` / `<Route>`) — criteria: app size, where loading/error states live, testability; reading: `docs/router.md` → Getting Started / API Reference.
+  - URL schema: Search params for list state + nested path param for detail (e.g. `/?page=1&search=rick` and `/character/:id?page=1&search=rick`) vs path params for page & detail + search param for search — criteria: shareable/bookmarkable links, Back/Forward history behavior, keeping URL & UI strictly in sync; reading: `docs/router.md` → Basic Routing (URL values), Navigation and Outlet, Hooks (`useSearchParams`, `useParams`).
+- **Decision & justification:**
+  - Chose **Declarative mode** because it is the most straightforward and easiest to implement and manage for a small-scale application, and makes Vitest + RTL tests easy with `MemoryRouter`.
+  - Chose **search params for list state (`page`, `search` in `useSearchParams`) + nested path param (`:id`) for the detail view** because it keeps links bookmarkable, preserves a clean browser history when opening/closing details, and provides a single source of truth when resetting page to 1 on search.
+- **Concepts explained:** None yet.
+- **TODO:** Sketch route tree and component plan, build the app in small steps (shell + routing, API + list/pagination/search, master-detail `Outlet`, About & 404), then decide unit & E2E testing strategy.
