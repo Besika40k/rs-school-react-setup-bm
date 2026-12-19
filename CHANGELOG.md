@@ -27,3 +27,11 @@
 - **Decision & justification:** Kept `<BrowserRouter>` in `src/main.tsx` so `<App />` can be tested with `<MemoryRouter>` in isolation without mutating `window.location` or leaking URL state between tests.
 - **Concepts explained:** Why `<Routes>` requires a `<Router>` context above it and how `<MemoryRouter initialEntries={[...]}>` isolates route state in Vitest tests.
 - **TODO:** Build the Rick & Morty API layer (`src/api/rickAndMortyApi.ts`) and TypeScript types (Commit 2).
+
+## 2026-12-19 — Rick & Morty API layer and character types
+
+- **Did:** Added TypeScript interfaces (`Character`, `CharacterLocationRef`, `PageInfo`, `CharactersResponse`) in `src/types/character.ts` and implemented `fetchCharacters` and `fetchCharacterById` with `AbortSignal` support in `src/api/rickAndMortyApi.ts`.
+- **Options considered:** Distinct 404 handling for list queries vs. single-character lookups, and keeping fetch logic isolated from React components.
+- **Decision & justification:** Handled 404 on the list endpoint as a normal empty `CharactersResponse` ("No characters found") while throwing errors on actual network failures or 404s on `/characters/:id`, and accepted `signal?: AbortSignal` so `useEffect` cleanup can cancel superseded requests and prevent race conditions when paginating or switching characters quickly.
+- **Concepts explained:** Using `AbortSignal` in `fetch` to avoid stale-response race conditions and keep UI in sync with the URL.
+- **TODO:** Implement `useCharacters`, `CharacterList`, `Pagination`, and URL-synced pagination in `CharactersPage` (Commit 3).
