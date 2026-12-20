@@ -22,6 +22,7 @@ export interface UseCharactersResult {
   page: number;
   search: string;
   setPage: (nextPage: number) => void;
+  setSearch: (nextSearch: string) => void;
 }
 
 const INITIAL_STATE: CharactersState = {
@@ -50,20 +51,33 @@ function parsePageParam(rawPage: string | null): {
   return { page: Number(rawPage), isValid: true };
 }
 
+function updatePageParam(prev: URLSearchParams, nextPage: number): URLSearchParams {
+  const next = new URLSearchParams(prev);
+  next.set('page', String(nextPage));
+  return next;
+}
+
+function updateSearchParam(prev: URLSearchParams, nextSearch: string): URLSearchParams {
+  const next = new URLSearchParams(prev);
+  const trimmed = nextSearch.trim();
+
+  if (trimmed) {
+    next.set('search', trimmed);
+  } else {
+    next.delete('search');
+  }
+
+  next.set('page', '1');
+  return next;
+}
+
 function useNormalizedPage(isValid: boolean, setSearchParams: SetURLSearchParams): void {
   useEffect(() => {
     if (isValid) {
       return;
     }
 
-    setSearchParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        next.set('page', '1');
-        return next;
-      },
-      { replace: true },
-    );
+    setSearchParams((prev) => updatePageParam(prev, 1), { replace: true });
   }, [isValid, setSearchParams]);
 }
 
@@ -99,14 +113,8 @@ async function runCharactersFetch(
   }
 }
 
-export function useCharacters(): UseCharactersResult {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { page, isValid } = parsePageParam(searchParams.get('page'));
-  const search = searchParams.get('search') ?? '';
-  const requestKey = buildRequestKey(page, search);
+function useFetchCharacters(isValid: boolean, page: number, search: string): CharactersState {
   const [state, setState] = useState<CharactersState>(INITIAL_STATE);
-
-  useNormalizedPage(isValid, setSearchParams);
 
   useEffect(() => {
     if (!isValid) {
@@ -121,13 +129,28 @@ export function useCharacters(): UseCharactersResult {
     };
   }, [isValid, page, search]);
 
+  return state;
+}
+
+export function useCharacters(): UseCharactersResult {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { page, isValid } = parsePageParam(searchParams.get('page'));
+  const search = searchParams.get('search') ?? '';
+  const requestKey = buildRequestKey(page, search);
+
+  useNormalizedPage(isValid, setSearchParams);
+  const state = useFetchCharacters(isValid, page, search);
+
   const setPage = useCallback(
     (nextPage: number) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        next.set('page', String(nextPage));
-        return next;
-      });
+      setSearchParams((prev) => updatePageParam(prev, nextPage));
+    },
+    [setSearchParams],
+  );
+
+  const setSearch = useCallback(
+    (nextSearch: string) => {
+      setSearchParams((prev) => updateSearchParam(prev, nextSearch));
     },
     [setSearchParams],
   );
@@ -142,5 +165,6 @@ export function useCharacters(): UseCharactersResult {
     page,
     search,
     setPage,
+    setSearch,
   };
 }

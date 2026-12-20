@@ -43,3 +43,11 @@
 - **Decision & justification:** Derived `isLoading` (`!isCurrent`) from `loadedKey === requestKey` to avoid synchronous `setState` inside `useEffect` (preventing cascading renders and satisfying `react/set-state-in-effect`), normalized missing/invalid `page` params to `1` with `{ replace: true }`, preserved `location.search` on character links, and rendered pagination only after data loads.
 - **Concepts explained:** Why synchronous `setState` inside `useEffect` triggers cascading renders and how deriving loading state from a request key avoids it.
 - **TODO:** Add search input synced to URL (`?search=...`) resetting page to `1` (Commit 4).
+
+## 2026-12-20 — Search synced to the URL
+
+- **Did:** Added `setSearch` to `useCharacters` (`src/hooks/useCharacters.ts`), created `SearchBar` (`src/components/SearchBar.tsx`) using the semantic `<search>` landmark and `useId()`, and wired `<SearchBar key={search} />` into `CharactersPage` (`src/pages/CharactersPage.tsx`).
+- **Options considered:** Syncing the search input with URL changes (e.g. Back/Forward navigation) via `useEffect` vs. keying `<SearchBar key={search} />` to reset local input state cleanly from `initialValue`.
+- **Decision & justification:** Keyed `<SearchBar>` on the URL `search` param so the input stays synced with Back/Forward navigation without calling `setState` in an effect, and updated `setSearch` to trim the query, remove `search` when empty, and always reset `page` to `1`.
+- **Concepts explained:** Using semantic `<search>` instead of `<form role="search">` (`jsx-a11y/prefer-tag-over-role`) and resetting controlled input state via React `key` instead of an effect.
+- **TODO:** Implement master-detail view via nested `Outlet` (`useCharacterDetail` + `CharacterDetail` with loading indicator, error state, and Close control) (Commit 5).
