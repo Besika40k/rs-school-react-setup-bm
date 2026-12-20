@@ -59,3 +59,11 @@
 - **Decision & justification:** Used a declarative `<Link>` appending `location.search` so closing the detail panel preserves active `page` and `search` query params and keeps navigation accessible and semantic.
 - **Concepts explained:** None (applied the same derived-loading `loadedId === id` and `AbortController` patterns cleanly).
 - **TODO:** Add plain-CSS styling and polish About & 404 pages (Commit 6), then decide unit testing & E2E testing strategies (Commits 7 & 8).
+
+## 2026-12-20 — Plain-CSS styling & responsive master-detail layout
+
+- **Did:** Added `src/index.css` and imported it in `src/main.tsx`, styling the header/nav, search bar, character card grid with active selection state, pagination, sticky side-by-side detail panel (with responsive stacking below `900px`), loading/error/empty states, and About/404 pages.
+- **Options considered:** Plain CSS with custom properties vs. CSS Modules or preprocessors (component libraries excluded).
+- **Decision & justification:** Used a single plain CSS stylesheet (`src/index.css`) with CSS custom properties, `:focus-visible` outlines, and media queries to keep styling lightweight, accessible, and easy to maintain for a small SPA.
+- **Concepts explained:** None.
+- **TODO:** Decide unit testing strategy & network mocking (Commit 7) and Playwright E2E scope & structure (Commit 8), then configure SPA deployment (Commit 9).
