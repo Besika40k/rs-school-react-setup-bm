@@ -51,3 +51,11 @@
 - **Decision & justification:** Keyed `<SearchBar>` on the URL `search` param so the input stays synced with Back/Forward navigation without calling `setState` in an effect, and updated `setSearch` to trim the query, remove `search` when empty, and always reset `page` to `1`.
 - **Concepts explained:** Using semantic `<search>` instead of `<form role="search">` (`jsx-a11y/prefer-tag-over-role`) and resetting controlled input state via React `key` instead of an effect.
 - **TODO:** Implement master-detail view via nested `Outlet` (`useCharacterDetail` + `CharacterDetail` with loading indicator, error state, and Close control) (Commit 5).
+
+## 2026-12-20 — Master-detail view via nested Outlet
+
+- **Did:** Added `useCharacterDetail` (`src/hooks/useCharacterDetail.ts`) with `AbortController` cleanup and derived loading state (`loadedId === id`), and implemented `CharacterDetail` (`src/pages/CharacterDetail.tsx`) with loading indicator, error display, character profile facts, and a Close `<Link>` preserving `location.search`.
+- **Options considered:** Closing via programmatic `useNavigate` vs. a declarative `<Link to={\`/characters\${location.search}\`}>`.
+- **Decision & justification:** Used a declarative `<Link>` appending `location.search` so closing the detail panel preserves active `page` and `search` query params and keeps navigation accessible and semantic.
+- **Concepts explained:** None (applied the same derived-loading `loadedId === id` and `AbortController` patterns cleanly).
+- **TODO:** Add plain-CSS styling and polish About & 404 pages (Commit 6), then decide unit testing & E2E testing strategies (Commits 7 & 8).
