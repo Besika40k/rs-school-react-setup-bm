@@ -35,3 +35,11 @@
 - **Decision & justification:** Handled 404 on the list endpoint as a normal empty `CharactersResponse` ("No characters found") while throwing errors on actual network failures or 404s on `/characters/:id`, and accepted `signal?: AbortSignal` so `useEffect` cleanup can cancel superseded requests and prevent race conditions when paginating or switching characters quickly.
 - **Concepts explained:** Using `AbortSignal` in `fetch` to avoid stale-response race conditions and keep UI in sync with the URL.
 - **TODO:** Implement `useCharacters`, `CharacterList`, `Pagination`, and URL-synced pagination in `CharactersPage` (Commit 3).
+
+## 2026-12-20 — Character list & URL-synced pagination
+
+- **Did:** Added `useCharacters` hook (`src/hooks/useCharacters.ts`), `CharacterList` (`src/components/CharacterList.tsx`), `Pagination` (`src/components/Pagination.tsx`), and wired them into `CharactersPage` (`src/pages/CharactersPage.tsx`).
+- **Options considered:** Storing `isLoading` as a boolean set synchronously in `useEffect` vs. deriving loading/current state from a `requestKey` (`${page}:${search}`) compared against `loadedKey`.
+- **Decision & justification:** Derived `isLoading` (`!isCurrent`) from `loadedKey === requestKey` to avoid synchronous `setState` inside `useEffect` (preventing cascading renders and satisfying `react/set-state-in-effect`), normalized missing/invalid `page` params to `1` with `{ replace: true }`, preserved `location.search` on character links, and rendered pagination only after data loads.
+- **Concepts explained:** Why synchronous `setState` inside `useEffect` triggers cascading renders and how deriving loading state from a request key avoids it.
+- **TODO:** Add search input synced to URL (`?search=...`) resetting page to `1` (Commit 4).
