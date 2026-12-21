@@ -75,3 +75,11 @@
 - **Decision & justification:** Chose to **mock `src/api/rickAndMortyApi.ts` with `vi.mock` in component/routing tests and unit-test `rickAndMortyApi.ts` directly with `vi.stubGlobal('fetch')`** — splitting fast unit/RTL tests (API edge cases, redirects, invalid page normalization, pagination, search reset, master-detail loading/error/close, About/404) from real-browser Playwright E2E journeys — because it avoids MSW setup overhead while still testing real fetch edge cases in isolation and keeping UI/routing tests focused on user behavior without repetitive `Response` mocks.
 - **Concepts explained:** None.
 - **TODO:** Decide Playwright E2E scope & spec structure and write E2E tests in `e2e/` (Commit 8), then configure SPA deployment (Commit 9).
+
+## 2026-12-21 — Playwright E2E scope & structure
+
+- **Did:** Decided Playwright E2E spec organization, network handling, and covered user journeys, replaced `e2e/example.spec.ts` with `e2e/catalog.spec.ts` and `e2e/mockApi.ts`, and verified all 4 Playwright E2E specs pass headlessly against `pnpm build && pnpm preview` (`3.8s`, 0 lint warnings).
+- **Options considered:** Spec structure: inline role-based locators vs. Page-Object helper(s); Network in E2E: `page.route(...)` deterministic fixtures vs. hitting the live Rick & Morty API (criteria: journeys covered, readability vs. reuse, reliability & CI stability, user-visible behavior; reading: `docs/README.md` → Playwright Intro, Page Object Models, Mock APIs).
+- **Decision & justification:** Chose **inline role-based locators (`getByRole`, `getByLabel`) directly in the spec file(s)** and **intercepting Rick & Morty API calls with `page.route(...)`** — covering initial redirect to `/characters?page=1`, pagination with URL updates, searching (resetting page to 1) & clearing, opening/closing character details with preserved query params, `/about`, and 404 + link back — because inline accessible locators avoid unnecessary Page Object boilerplate for a small SPA, while `page.route(...)` keeps headless runs fast, deterministic, and safe from live API rate limits or network flakiness.
+- **Concepts explained:** None.
+- **TODO:** Configure SPA fallback for deployment, run full verification, deploy, and open PR into `routing` (Commit 9).
