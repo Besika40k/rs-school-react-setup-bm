@@ -67,3 +67,11 @@
 - **Decision & justification:** Used a single plain CSS stylesheet (`src/index.css`) with CSS custom properties, `:focus-visible` outlines, and media queries to keep styling lightweight, accessible, and easy to maintain for a small SPA.
 - **Concepts explained:** None.
 - **TODO:** Decide unit testing strategy & network mocking (Commit 7) and Playwright E2E scope & structure (Commit 8), then configure SPA deployment (Commit 9).
+
+## 2026-12-20 — Unit testing strategy & network mocking
+
+- **Did:** Decided unit/component testing scope and network mocking approach, and implemented Vitest + RTL tests across `src/api/rickAndMortyApi.test.ts`, `src/App.test.tsx`, `src/pages/CharactersPage.test.tsx`, and `src/pages/CharacterDetail.test.tsx` (24 passing tests; 100% statement/function/line coverage, 95.55% branch coverage, 0 lint warnings).
+- **Options considered:** Stubbing `globalThis.fetch` everywhere vs. mocking `src/api/rickAndMortyApi.ts` (`vi.mock`) in component/routing tests + unit-testing `rickAndMortyApi.ts` with `vi.stubGlobal('fetch')` vs. MSW (criteria: setup weight vs. realism, coverage of real fetch/routing edge cases, focusing RTL tests on user-visible behavior; reading: `docs/README.md` → Vitest & RTL links).
+- **Decision & justification:** Chose to **mock `src/api/rickAndMortyApi.ts` with `vi.mock` in component/routing tests and unit-test `rickAndMortyApi.ts` directly with `vi.stubGlobal('fetch')`** — splitting fast unit/RTL tests (API edge cases, redirects, invalid page normalization, pagination, search reset, master-detail loading/error/close, About/404) from real-browser Playwright E2E journeys — because it avoids MSW setup overhead while still testing real fetch edge cases in isolation and keeping UI/routing tests focused on user behavior without repetitive `Response` mocks.
+- **Concepts explained:** None.
+- **TODO:** Decide Playwright E2E scope & spec structure and write E2E tests in `e2e/` (Commit 8), then configure SPA deployment (Commit 9).
