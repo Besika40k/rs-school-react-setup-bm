@@ -91,3 +91,11 @@
 - **Decision & justification:** Chose **GitHub Pages** (matching Task 1's deployment setup) with an explicit deploy-only `VITE_BASE_PATH` env var so local preview and GitHub Actions CI E2E tests stay at `/` while the deployed GitHub Pages build resolves `/rs-school-react-setup-bm/` and serves `404.html` for deep links and page reloads.
 - **Concepts explained:** Why `GITHUB_ACTIONS` would affect `ci.yml`'s Playwright E2E job and how `VITE_BASE_PATH` + `basename={import.meta.env.BASE_URL}` + `dist/404.html` handle SPA routing under a GitHub Pages subpath.
 - **TODO:** Open Pull Request from `routing_Besika40k` into `routing` with live GitHub Pages URL.
+
+## 2026-12-21 — Visual polish: Rick & Morty dark portal & snowy Christmas theme
+
+- **Did:** Restyled `src/index.css` into an Interdimensional Portal dark theme with frosted-glass surfaces, solid portal-green header brand, spinning glowing portal SVG background (`src/assets/portal.svg`), and pure-CSS parallax snowfall & festive winter accents (all respecting `prefers-reduced-motion`).
+- **Options considered:** Interdimensional Portal Dark Theme vs. Citadel Lab / Comic Pop; pure-CSS pseudo-element snowfall & SVG portal vs. adding extra DOM nodes or libraries.
+- **Decision & justification:** Chose the dark portal theme with pure-CSS snowfall and a Vite-bundled `src/assets/portal.svg` so the app reflects the Rick & Morty + holiday aesthetic with zero functionality/DOM changes, accessible contrast, and automatic GitHub Pages base-path resolution.
+- **Concepts explained:** Using `isolation: isolate` for negative `z-index` pseudo-elements, referencing assets in `src/assets/` for Vite base-path rewriting, and respecting `prefers-reduced-motion`.
+- **TODO:** Push visual polish to `routing_Besika40k` so GitHub Pages redeploys, and keep PR targeting `routing` updated.

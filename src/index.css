@@ -1,19 +1,20 @@
 :root {
-  --bg-page: #f1f5f9;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f8fafc;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-color: #cbd5e1;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #f0fdfa;
-  --danger: #b91c1c;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
+  --bg-page: #090e1a;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #273549;
+  --accent: #4ade80;
+  --accent-hover: #22c55e;
+  --accent-cyan: #38bdf8;
+  --accent-soft: rgb(74 222 128 / 0.14);
+  --danger: #fca5a5;
+  --danger-bg: rgb(185 28 28 / 0.18);
+  --danger-border: rgb(248 113 113 / 0.4);
   --radius: 10px;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
 }
 
 *,
@@ -32,6 +33,10 @@ body {
     Roboto,
     sans-serif;
   background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgb(74 222 128 / 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgb(186 230 253 / 0.11) 0%, transparent 45%);
+  background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.5;
 }
@@ -56,12 +61,16 @@ input:focus-visible {
 }
 
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.5rem;
-  background-color: var(--bg-surface);
+  background-color: rgb(17 24 39 / 0.85);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
@@ -70,6 +79,8 @@ input:focus-visible {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgb(74 222 128 / 0.35);
 }
 
 .app-header nav {
@@ -100,6 +111,8 @@ input:focus-visible {
 }
 
 .app-main {
+  position: relative;
+  isolation: isolate;
   flex: 1;
   width: 100%;
   max-width: 1240px;
@@ -107,7 +120,92 @@ input:focus-visible {
   padding: 1.5rem;
 }
 
+.app-main::before {
+  content: '';
+  position: fixed;
+  top: 55%;
+  left: 50%;
+  width: min(680px, 85vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url('./assets/portal.svg') center / contain no-repeat;
+  opacity: 0.28;
+  filter: drop-shadow(0 0 36px rgb(74 222 128 / 0.55)) drop-shadow(0 0 80px rgb(34 197 94 / 0.35));
+  pointer-events: none;
+  z-index: -1;
+  animation: portal-spin 60s linear infinite;
+}
+
+.app-main::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(2px 2px at 25% 30%, rgb(255 255 255 / 0.85) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 72%, rgb(224 242 254 / 0.7) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 18% 65%, rgb(255 255 255 / 0.75) 50%, transparent 100%),
+    radial-gradient(2px 2px at 68% 22%, rgb(186 230 253 / 0.65) 50%, transparent 100%),
+    radial-gradient(3px 3px at 45% 40%, rgb(255 255 255 / 0.6) 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 82%, rgb(224 242 254 / 0.5) 50%, transparent 100%);
+  background-size:
+    180px 180px,
+    180px 180px,
+    280px 280px,
+    280px 280px,
+    380px 380px,
+    380px 380px;
+  animation: snowfall 24s linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      180px 540px,
+      180px 540px,
+      -280px 560px,
+      -280px 560px,
+      0 380px,
+      0 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main::before,
+  .app-main::after {
+    animation: none;
+  }
+}
+
+@keyframes portal-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main::before {
+    animation: none;
+  }
+}
+
 /* Catalog page & master-detail layout */
+
 .catalog-page h1 {
   margin: 0 0 1.25rem;
   font-size: 1.6rem;
@@ -129,11 +227,14 @@ input:focus-visible {
 
 /* Search bar */
 .search-bar {
-  background-color: var(--bg-surface);
+  background-color: rgb(17 24 39 / 0.84);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   padding: 1rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    inset 0 1px 0 rgb(226 232 240 / 0.16),
+    var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -159,7 +260,19 @@ input:focus-visible {
   font: inherit;
   font-size: 0.95rem;
   color: var(--text-primary);
-  background-color: var(--bg-surface);
+  background-color: #0b1220;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.search-controls input[type='search']::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-controls input[type='search']:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.22);
 }
 
 button {
@@ -179,6 +292,15 @@ button {
 
 button:hover:not(:disabled) {
   background-color: var(--bg-subtle);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+button[type='submit']:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 0 14px rgb(74 222 128 / 0.28);
 }
 
 button:disabled {
@@ -189,7 +311,8 @@ button:disabled {
 button[type='submit'] {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #052e16;
+  font-weight: 700;
 }
 
 button[type='submit']:hover:not(:disabled) {
@@ -217,12 +340,15 @@ button[type='submit']:hover:not(:disabled) {
   align-items: center;
   gap: 0.85rem;
   padding: 0.75rem;
-  background-color: var(--bg-surface);
+  background-color: rgb(17 24 39 / 0.84);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   text-decoration: none;
   color: inherit;
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    inset 0 1px 0 rgb(226 232 240 / 0.16),
+    var(--shadow-sm);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease,
@@ -231,22 +357,32 @@ button[type='submit']:hover:not(:disabled) {
 
 .character-link:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 0 18px rgb(74 222 128 / 0.18);
   transform: translateY(-1px);
 }
 
 .character-link-active {
   border-color: var(--accent);
   background-color: var(--accent-soft);
-  box-shadow: 0 0 0 2px rgb(15 118 110 / 0.2);
+  box-shadow:
+    0 0 0 2px rgb(74 222 128 / 0.35),
+    0 0 20px rgb(74 222 128 / 0.2);
 }
 
 .character-thumb {
   width: 64px;
   height: 64px;
   border-radius: 8px;
+  border: 2px solid var(--border-color);
   object-fit: cover;
   flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.character-link-active .character-thumb {
+  border-color: var(--accent);
 }
 
 .character-meta {
@@ -283,16 +419,25 @@ button[type='submit']:hover:not(:disabled) {
   color: var(--text-secondary);
 }
 
+.pagination button:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
 /* Detail panel (Outlet) */
 .detail-panel {
   flex: 0 0 360px;
   position: sticky;
-  top: 1.5rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  top: 5rem;
+  background-color: rgb(17 24 39 / 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgb(74 222 128 / 0.35);
   border-radius: var(--radius);
   padding: 1.25rem;
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    inset 0 1px 0 rgb(226 232 240 / 0.16),
+    var(--shadow-md),
+    0 0 28px rgb(74 222 128 / 0.12);
 }
 
 .detail-header {
@@ -339,6 +484,7 @@ button[type='submit']:hover:not(:disabled) {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 8px;
+  border: 2px solid rgb(74 222 128 / 0.45);
 }
 
 .detail-facts {
@@ -398,10 +544,13 @@ button[type='submit']:hover:not(:disabled) {
   max-width: 640px;
   margin: 2rem auto;
   padding: 2rem;
-  background-color: var(--bg-surface);
+  background-color: rgb(17 24 39 / 0.84);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    inset 0 1px 0 rgb(226 232 240 / 0.16),
+    var(--shadow-sm);
 }
 
 .about-page h1,
@@ -436,9 +585,9 @@ button[type='submit']:hover:not(:disabled) {
   padding: 0.6rem 1.15rem;
   border-radius: 6px;
   background-color: var(--accent);
-  color: #ffffff;
+  color: #052e16;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .not-found-page a:hover {
