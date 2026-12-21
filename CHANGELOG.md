@@ -83,3 +83,11 @@
 - **Decision & justification:** Chose **inline role-based locators (`getByRole`, `getByLabel`) directly in the spec file(s)** and **intercepting Rick & Morty API calls with `page.route(...)`** — covering initial redirect to `/characters?page=1`, pagination with URL updates, searching (resetting page to 1) & clearing, opening/closing character details with preserved query params, `/about`, and 404 + link back — because inline accessible locators avoid unnecessary Page Object boilerplate for a small SPA, while `page.route(...)` keeps headless runs fast, deterministic, and safe from live API rate limits or network flakiness.
 - **Concepts explained:** None.
 - **TODO:** Configure SPA fallback for deployment, run full verification, deploy, and open PR into `routing` (Commit 9).
+
+## 2026-12-21 — GitHub Pages SPA deployment & final verification
+
+- **Did:** Configured conditional `base` (`VITE_BASE_PATH || '/'`) via `loadEnv` in `vite.config.ts`, passed `basename={import.meta.env.BASE_URL}` to `<BrowserRouter>` in `src/main.tsx`, and added `.github/workflows/deploy.yml` for GitHub Pages with `VITE_BASE_PATH=/rs-school-react-setup-bm/` and `cp dist/index.html dist/404.html` SPA fallback.
+- **Options considered:** Netlify (`_redirects`), Vercel (`vercel.json`), or GitHub Pages (subpath `base` + `BrowserRouter` `basename` + `404.html` fallback). Also gating `base` on `GITHUB_ACTIONS` vs. an explicit deploy-only `VITE_BASE_PATH` env var.
+- **Decision & justification:** Chose **GitHub Pages** (matching Task 1's deployment setup) with an explicit deploy-only `VITE_BASE_PATH` env var so local preview and GitHub Actions CI E2E tests stay at `/` while the deployed GitHub Pages build resolves `/rs-school-react-setup-bm/` and serves `404.html` for deep links and page reloads.
+- **Concepts explained:** Why `GITHUB_ACTIONS` would affect `ci.yml`'s Playwright E2E job and how `VITE_BASE_PATH` + `basename={import.meta.env.BASE_URL}` + `dist/404.html` handle SPA routing under a GitHub Pages subpath.
+- **TODO:** Open Pull Request from `routing_Besika40k` into `routing` with live GitHub Pages URL.
