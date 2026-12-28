@@ -1,0 +1,66 @@
+[
+  {
+    "id": "kb-mech-75",
+    "title": "Compact 75% Mechanical Keyboard",
+    "price": 119.99,
+    "category": "Electronics",
+    "description": "Hot-swappable tactile switches with an aluminum top frame, PBT keycaps, and USB-C connectivity.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23e2e8f0'/%3E%3Crect x='40' y='60' width='240' height='80' rx='10' fill='%23334155'/%3E%3Crect x='54' y='74' width='212' height='14' rx='3' fill='%2394a3b8'/%3E%3Crect x='54' y='94' width='212' height='14' rx='3' fill='%2394a3b8'/%3E%3Crect x='90' y='114' width='140' height='14' rx='3' fill='%2338bdf8'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "anc-headphones",
+    "title": "Studio Wireless Headphones",
+    "price": 189.5,
+    "category": "Electronics",
+    "description": "Over-ear Bluetooth headphones with active noise cancellation, 36-hour battery life, and memory foam cushions.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23e0e7ff'/%3E%3Cpath d='M95 110a65 65 0 0 1 130 0' fill='none' stroke='%23312e81' stroke-width='12' stroke-linecap='round'/%3E%3Crect x='78' y='102' width='28' height='54' rx='12' fill='%234f46e5'/%3E%3Crect x='214' y='102' width='28' height='54' rx='12' fill='%234f46e5'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "ceramic-mug",
+    "title": "Matte Ceramic Pour-Over Mug",
+    "price": 24,
+    "category": "Home",
+    "description": "Hand-glazed 350 ml stoneware mug designed to keep filter coffee warm without burning your fingers.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23fef3c7'/%3E%3Crect x='110' y='55' width='88' height='95' rx='12' fill='%23d97706'/%3E%3Cpath d='M198 74h22a18 18 0 0 1 0 36h-22' fill='none' stroke='%23b45309' stroke-width='10'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "desk-lamp",
+    "title": "Minimalist LED Desk Lamp",
+    "price": 64.99,
+    "category": "Home",
+    "description": "Stepless dimmer with adjustable color temperature (2700K-5500K) and a weighted anodized base.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23dcfce7'/%3E%3Crect x='110' y='152' width='100' height='12' rx='6' fill='%23166534'/%3E%3Cpath d='M160 152V78l38-28' fill='none' stroke='%2315803d' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M178 44h54l-14 26h-26z' fill='%2322c55e'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "canvas-tote",
+    "title": "Heavyweight Canvas Laptop Tote",
+    "price": 48.5,
+    "category": "Accessories",
+    "description": "Water-resistant 16 oz cotton canvas tote with a padded 16-inch laptop sleeve and interior bottle pocket.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23fce7f3'/%3E%3Cpath d='M132 72V56a28 28 0 0 1 56 0v16' fill='none' stroke='%239d174d' stroke-width='8'/%3E%3Crect x='102' y='72' width='116' height='90' rx='10' fill='%23db2777'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "usb-c-hub",
+    "title": "7-in-1 Aluminum USB-C Hub",
+    "price": 39.95,
+    "category": "Electronics",
+    "description": "4K HDMI output, 100W Power Delivery pass-through, Gigabit Ethernet, SD/microSD readers, and two USB-A ports.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23cffafe'/%3E%3Crect x='75' y='80' width='170' height='44' rx='10' fill='%230e7490'/%3E%3Ccircle cx='105' cy='102' r='6' fill='%2367e8f9'/%3E%3Crect x='128' y='96' width='22' height='12' rx='2' fill='%23a5f3fc'/%3E%3Crect x='164' y='96' width='22' height='12' rx='2' fill='%23a5f3fc'/%3E%3Crect x='200' y='96' width='22' height='12' rx='2' fill='%23a5f3fc'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "notebook-set",
+    "title": "Dot-Grid Lay-Flat Notebook Set",
+    "price": 18.75,
+    "category": "Accessories",
+    "description": "Pack of two A5 notebooks with 120 gsm fountain-pen-friendly paper and numbered pages.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23f3e8ff'/%3E%3Crect x='108' y='44' width='92' height='114' rx='6' fill='%237e22ce'/%3E%3Crect x='120' y='52' width='92' height='114' rx='6' fill='%23a855f7'/%3E%3Cline x1='138' y1='84' x2='194' y2='84' stroke='%23f3e8ff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='138' y1='104' x2='182' y2='104' stroke='%23f3e8ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "insulated-bottle",
+    "title": "Vacuum Insulated Steel Bottle",
+    "price": 32,
+    "category": "Accessories",
+    "description": "Double-walled 750 ml stainless steel bottle that keeps drinks cold for 24 hours or hot for 12.",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23ffedd5'/%3E%3Crect x='144' y='34' width='32' height='18' rx='4' fill='%239a3412'/%3E%3Crect x='132' y='52' width='56' height='114' rx='18' fill='%23ea580c'/%3E%3C/svg%3E"
+  }
+]
