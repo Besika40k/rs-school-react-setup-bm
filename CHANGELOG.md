@@ -136,3 +136,27 @@
 - **Decision & justification:** E2E scope & structure: **Deferred by student** — returning later today to decide and finish Step 6.
 - **Concepts explained:** None new.
 - **TODO:** Lock in Playwright E2E scope & structure, install Chromium, write `e2e/` specs, verify `pnpm e2e`, and push for CI + GitHub Pages deploy.
+
+## 2026-12-28 — Playwright E2E scope and structure
+
+- **Did:** Locked in the Playwright E2E testing strategy (journeys, spec organization, isolation, and network determinism) and began installing Playwright's Chromium binary.
+- **Options considered:**
+  - User journeys: core flows to verify against the production build (`pnpm build && pnpm preview`).
+  - Spec organization: inline role-based locators vs Page Object helper class (criteria: readability, reuse, suite size; reading: `docs/README.md` → Playwright links).
+  - Test isolation: fresh browser context per test + explicit `colorScheme` vs manual storage resets.
+  - Network handling: `page.route` API stubbing vs bundled local data (criteria: CI reliability, what the E2E suite proves).
+- **Decision & justification:**
+  - **User journeys:** Cover catalog filtering, adding to cart from `/` and `/product/:id` (with custom quantity), drawer updates (`+`/`−`, Remove, Clear Cart, close via `Escape`), cart persistence across route navigation and `page.reload()`, light/dark theme toggle persisting across reload, and the unknown product fallback route — proves every core flow of the built app works.
+  - **Spec organization:** Use inline role-based locators directly in the spec (no Page Object class) — small test suite, so self-contained tests are easier to read and maintain without extra boilerplate.
+  - **Test isolation:** Rely on Playwright's fresh browser context per test so `localStorage` starts clean automatically, plus `test.use({ colorScheme: 'light' })` so the starting theme is predictable locally and in CI.
+  - **Network & determinism:** No `page.route` stubbing — product data and SVG images are bundled locally, so CI is already deterministic and proves real-browser routing, persistence, theming, and interactive UI.
+- **Concepts explained:** None new.
+- **TODO:** Replace starter smoke spec in `e2e/` with real user-journey specs, verify `pnpm e2e` passes against the built app, commit, push, and verify CI + GitHub Pages deploy.
+
+## 2026-12-28 — Playwright E2E tests completed
+
+- **Did:** Installed Playwright Chromium, replaced the starter smoke test in `e2e/example.spec.ts` with 7 full user-journey specs (catalog filtering, add from catalog + route navigation persistence, custom quantity on detail page + reload persistence, drawer quantity steppers + `Escape` close, remove single item + Clear Cart + reload, light/dark theme toggle + reload, and unknown product fallback), and verified all checks pass (`verify:harness`, `oxlint` 0 warnings/0 errors, `oxfmt`, `vitest --coverage` 27/27 at 98.56% statements / 100% lines, `tsc --noEmit && vite build`, and `playwright test` 7/7 passed in 5.1s against `pnpm build && pnpm preview`).
+- **Options considered:** Covered in prior Playwright E2E scope & structure decision (`docs/README.md` → Playwright links).
+- **Decision & justification:** Implemented per logged strategy — inline semantic role-based locators, fresh browser context per test, `test.use({ colorScheme: 'light' })`, and bundled local data for deterministic CI execution.
+- **Concepts explained:** None new.
+- **TODO:** Commit E2E spec and final `CHANGELOG.md`, push `state-management_Besika40k`, verify CI + GitHub Pages deployment, and open PR into `state-management`.
